@@ -2,14 +2,13 @@ import { stringAttr } from "../attributes.ts"
 import type { OtlpKeyValue } from "../types.ts"
 import { resolveMetadata, tagsCandidates } from "./enrichment.ts"
 import {
-  anthropicProviderFromClaudeCodeSpanName,
   modelCandidates,
-  providerCandidates,
+  resolveProvider,
   responseModelCandidates,
   sessionIdCandidates,
   userIdCandidates,
 } from "./identity.ts"
-import { operationCandidates, operationFromClaudeCodeNativeSpanName } from "./operation.ts"
+import { resolveOperation } from "./operation.ts"
 import { finishReasonsCandidates, responseIdCandidates } from "./response.ts"
 import type { ResolvedUsage } from "./usage.ts"
 import { resolveUsage } from "./usage.ts"
@@ -29,17 +28,23 @@ interface ResolvedAttributes extends ResolvedUsage {
   readonly errorType: string
 }
 
-export function resolveAttributes(
-  spanAttrs: readonly OtlpKeyValue[],
-  statusCode: string,
+interface ResolveAttributesInput {
+  readonly spanAttrs: readonly OtlpKeyValue[]
+  readonly statusCode: string
+  readonly spanName?: string
+}
+
+export function resolveAttributes({
+  spanAttrs,
+  statusCode,
   spanName = "",
-): ResolvedAttributes {
-  const provider = first(providerCandidates, spanAttrs) ?? anthropicProviderFromClaudeCodeSpanName(spanName) ?? ""
+}: ResolveAttributesInput): ResolvedAttributes {
+  const provider = resolveProvider(spanAttrs, spanName)
   const model = first(modelCandidates, spanAttrs) ?? ""
+  const operation = resolveOperation(spanAttrs, spanName)
 
   return {
-    operation:
-      first(operationCandidates, spanAttrs) ?? operationFromClaudeCodeNativeSpanName(spanName) ?? "unspecified",
+    operation,
     provider,
     model,
     responseModel: first(responseModelCandidates, spanAttrs) ?? "",
