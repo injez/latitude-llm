@@ -4,6 +4,6 @@
 # create migrations in parallel, preventing incompatible
 # migrations from being merged without conflict resolution.
 #
-# Generated: 2026-05-18T12:09:13.433Z
-# Hash: 7d3cad69-93b7-404e-b618-f904a7c99a1d
+# Generated: 2026-05-18T15:52:46.589Z
+# Hash: 45bbcd18-65a0-4968-b250-b58a34cd8d70
 # Do not manually edit this file.
