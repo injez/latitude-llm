@@ -42,6 +42,23 @@ const CLAUDE_CODE_OPERATION: Record<string, string> = {
   llm_request: "chat",
   interaction: "prompt",
   tool_execution: "execute_tool",
+  /** Native Claude Code / Agent SDK OTEL (`claude_code.tool` spans) */
+  tool: "execute_tool",
+}
+
+const CLAUDE_CODE_NATIVE_SPAN_PREFIX = "claude_code."
+
+/**
+ * Maps Agent SDK and Claude Code CLI span **names** (`claude_code.*`) when the
+ * `span.type` attribute is absent (native OpenTelemetry export path).
+ */
+export function operationFromClaudeCodeNativeSpanName(spanName: string): string | undefined {
+  if (!spanName.startsWith(CLAUDE_CODE_NATIVE_SPAN_PREFIX)) return undefined
+  const rest = spanName.slice(CLAUDE_CODE_NATIVE_SPAN_PREFIX.length)
+  if (rest === "interaction") return "prompt"
+  if (rest === "llm_request") return "chat"
+  if (rest === "tool" || rest.startsWith("tool.")) return "execute_tool"
+  return undefined
 }
 
 export const operationCandidates = [

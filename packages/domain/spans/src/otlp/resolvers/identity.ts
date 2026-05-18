@@ -49,6 +49,15 @@ export const providerCandidates: Candidate<string>[] = [
   { resolve: (attrs) => (stringAttr(attrs, "span.type") === "llm_request" ? "anthropic" : undefined) }, // Claude Code
 ]
 
+/**
+ * When spans use Agent SDK-style names (`claude_code.llm_request`) without `span.type`,
+ * still classify the provider as Anthropic so token semantics match Claude Code.
+ */
+export function anthropicProviderFromClaudeCodeSpanName(spanName: string): string | undefined {
+  if (!spanName.startsWith("claude_code.llm_request")) return undefined
+  return "anthropic"
+}
+
 export const modelCandidates: Candidate<string>[] = [
   fromString("gen_ai.request.model"), // OTEL GenAI semconv
   fromString("llm.model_name"), // OpenInference / Arize Phoenix
