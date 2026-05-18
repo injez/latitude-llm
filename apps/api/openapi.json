@@ -3541,7 +3541,7 @@
           },
           "token": {
             "type": "string",
-            "description": "Masked token preview safe to display in lists. Use `GET /api-keys/{id}` to retrieve the full token."
+            "description": "Masked token preview safe to display in lists. Use `GET /api-keys/{apiKeyId}` to retrieve the full token."
           },
           "lastUsedAt": {
             "type": [
@@ -6839,7 +6839,7 @@
         }
       }
     },
-    "/v1/api-keys/{id}": {
+    "/v1/api-keys/{apiKeyId}": {
       "get": {
         "tags": [
           "API Keys"
@@ -6858,11 +6858,12 @@
           {
             "schema": {
               "type": "string",
-              "description": "Resource ID"
+              "minLength": 1,
+              "description": "API-key identifier."
             },
             "required": true,
-            "description": "Resource ID",
-            "name": "id",
+            "description": "API-key identifier.",
+            "name": "apiKeyId",
             "in": "path"
           }
         ],
@@ -6927,11 +6928,12 @@
           {
             "schema": {
               "type": "string",
-              "description": "Resource ID"
+              "minLength": 1,
+              "description": "API-key identifier."
             },
             "required": true,
-            "description": "Resource ID",
-            "name": "id",
+            "description": "API-key identifier.",
+            "name": "apiKeyId",
             "in": "path"
           }
         ],
@@ -7006,11 +7008,12 @@
           {
             "schema": {
               "type": "string",
-              "description": "Resource ID"
+              "minLength": 1,
+              "description": "API-key identifier."
             },
             "required": true,
-            "description": "Resource ID",
-            "name": "id",
+            "description": "API-key identifier.",
+            "name": "apiKeyId",
             "in": "path"
           }
         ],
@@ -7380,7 +7383,7 @@
         }
       }
     },
-    "/v1/members/{id}": {
+    "/v1/members/{memberId}": {
       "get": {
         "tags": [
           "Members"
@@ -7399,11 +7402,12 @@
           {
             "schema": {
               "type": "string",
-              "description": "Resource ID"
+              "minLength": 1,
+              "description": "Membership identifier."
             },
             "required": true,
-            "description": "Resource ID",
-            "name": "id",
+            "description": "Membership identifier.",
+            "name": "memberId",
             "in": "path"
           }
         ],
@@ -7468,11 +7472,12 @@
           {
             "schema": {
               "type": "string",
-              "description": "Resource ID"
+              "minLength": 1,
+              "description": "Membership identifier."
             },
             "required": true,
-            "description": "Resource ID",
-            "name": "id",
+            "description": "Membership identifier.",
+            "name": "memberId",
             "in": "path"
           }
         ],
@@ -7547,11 +7552,12 @@
           {
             "schema": {
               "type": "string",
-              "description": "Resource ID"
+              "minLength": 1,
+              "description": "Membership identifier."
             },
             "required": true,
-            "description": "Resource ID",
-            "name": "id",
+            "description": "Membership identifier.",
+            "name": "memberId",
             "in": "path"
           }
         ],

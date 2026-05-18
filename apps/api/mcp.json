@@ -6985,7 +6985,7 @@
                 },
                 "token": {
                   "type": "string",
-                  "description": "Masked token preview safe to display in lists. Use `GET /api-keys/{id}` to retrieve the full token."
+                  "description": "Masked token preview safe to display in lists. Use `GET /api-keys/{apiKeyId}` to retrieve the full token."
                 },
                 "lastUsedAt": {
                   "anyOf": [
@@ -7046,13 +7046,14 @@
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "properties": {
-          "id": {
+          "apiKeyId": {
             "type": "string",
-            "description": "Resource ID"
+            "minLength": 1,
+            "description": "API-key identifier."
           }
         },
         "required": [
-          "id"
+          "apiKeyId"
         ],
         "additionalProperties": false
       },
@@ -7128,9 +7129,10 @@
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "properties": {
-          "id": {
+          "apiKeyId": {
             "type": "string",
-            "description": "Resource ID"
+            "minLength": 1,
+            "description": "API-key identifier."
           },
           "name": {
             "type": "string",
@@ -7139,7 +7141,7 @@
           }
         },
         "required": [
-          "id",
+          "apiKeyId",
           "name"
         ],
         "additionalProperties": false
@@ -7216,13 +7218,14 @@
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "properties": {
-          "id": {
+          "apiKeyId": {
             "type": "string",
-            "description": "Resource ID"
+            "minLength": 1,
+            "description": "API-key identifier."
           }
         },
         "required": [
-          "id"
+          "apiKeyId"
         ],
         "additionalProperties": false
       }
@@ -7869,13 +7872,14 @@
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "properties": {
-          "id": {
+          "memberId": {
             "type": "string",
-            "description": "Resource ID"
+            "minLength": 1,
+            "description": "Membership identifier."
           }
         },
         "required": [
-          "id"
+          "memberId"
         ],
         "additionalProperties": false
       },
@@ -7962,9 +7966,10 @@
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "properties": {
-          "id": {
+          "memberId": {
             "type": "string",
-            "description": "Resource ID"
+            "minLength": 1,
+            "description": "Membership identifier."
           },
           "role": {
             "type": "string",
@@ -7976,7 +7981,7 @@
           }
         },
         "required": [
-          "id",
+          "memberId",
           "role"
         ],
         "additionalProperties": false
@@ -8064,13 +8069,14 @@
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "properties": {
-          "id": {
+          "memberId": {
             "type": "string",
-            "description": "Resource ID"
+            "minLength": 1,
+            "description": "Membership identifier."
           }
         },
         "required": [
-          "id"
+          "memberId"
         ],
         "additionalProperties": false
       }
